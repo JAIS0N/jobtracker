@@ -35,7 +35,7 @@ export default function DashboardApp() {
         <div className="flex items-center justify-between max-w-screen-2xl mx-auto">
           <div className="flex items-center gap-6">
             <h1 className="text-xl font-bold text-gray-900 tracking-tight">
-              <span className="text-green-600">Hire</span>Track
+              <span className="text-green-600">Job</span>Tracker
             </h1>
 
             <nav className="flex gap-1 bg-gray-100 rounded-lg p-1">

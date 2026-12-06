@@ -36,7 +36,7 @@ export default function AuthScreen({ onLogin }: Props) {
   return (
     <div className="bg-white min-h-screen p-6 flex flex-col items-center justify-center">
       <h1 className="text-xl font-bold mb-1">
-        <span className="text-green-600">Hire</span>Track
+        <span className="text-green-600">Job</span>Tracker
       </h1>
       <p className="text-xs text-gray-400 mb-6">
         {isLogin ? "Log in to continue" : "Create your account"}

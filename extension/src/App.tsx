@@ -68,7 +68,7 @@ export default function App() {
     <div className="bg-white min-h-screen p-4">
       <div className="flex items-center justify-between mb-4">
         <h1 className="text-lg font-bold text-gray-900 tracking-tight">
-          <span className="text-green-600">Hire</span>Track
+          <span className="text-green-600">Job</span>Tracker
         </h1>
         <div className="flex items-center gap-2">
           <span className="text-xs text-gray-400">{user.name || user.email}</span>

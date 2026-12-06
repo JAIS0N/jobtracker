@@ -15,6 +15,8 @@ JobTracker automatically detects job postings on LinkedIn, Indeed, Glassdoor, Gr
 
 ### Floating Badge — Auto-Detection on Job Sites
 
+The screenshots below show JobTracker with fictional demo applications.
+
 When you visit a job posting, JobTracker detects the company, role, location, and salary automatically. Save with one click as Wishlist or Applied.
 
 ![Floating Badge](docs/screenshots/badge.png)
@@ -170,7 +172,7 @@ All application and analytics endpoints require a valid JWT in the `Authorizatio
 ## Project Structure
 
 ```
-jobtrackerer/
+jobtracker/
 ├── backend/
 │   ├── app/
 │   │   ├── main.py              # Routes: auth, CRUD, analytics, parser
