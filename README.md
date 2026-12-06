@@ -1,8 +1,8 @@
-# JobTracker
+﻿# JobTracker
 
-A full-stack Chrome extension and web dashboard for tracking job applications across 8 platforms with one click.
+JobTracker is a Chrome extension and web dashboard that helps you keep your job search organized. Save a posting in one click, track its progress, and review your search from a single place.
 
-JobTracker automatically detects job postings on LinkedIn, Indeed, Glassdoor, Greenhouse, Lever, Handshake, Workday, and SimplyHired — then lets you save, organize, and analyze your entire job search from a single dashboard.
+The extension detects job listings on LinkedIn, Indeed, Glassdoor, Greenhouse, Lever, Handshake, Workday, and SimplyHired. It can collect details such as the company, role, location, salary, and job description.
 
 ![Tests](https://img.shields.io/badge/tests-24%20passing-brightgreen)
 ![CI](https://img.shields.io/badge/CI-GitHub%20Actions-blue)
@@ -11,90 +11,92 @@ JobTracker automatically detects job postings on LinkedIn, Indeed, Glassdoor, Gr
 
 ---
 
+## See It in Action
 
+The screenshots use fictional demo applications.
 
-### Floating Badge — Auto-Detection on Job Sites
+### Floating badge
 
-The screenshots below show JobTracker with fictional demo applications.
-
-When you visit a job posting, JobTracker detects the company, role, location, and salary automatically. Save with one click as Wishlist or Applied.
+On a supported job posting, the extension identifies available job details. Save the listing as **Wishlist** or **Applied** with one click.
 
 ![Floating Badge](docs/screenshots/badge.png)
 
-### Extension Popup — Quick Access
+### Extension popup
 
-View all your saved applications, filter by status, and add new entries — all without leaving the page you're on.
+Review saved applications, filter by status, or add an entry without leaving the page.
 
 ![Extension Popup](docs/screenshots/popup.png)
 
-### Kanban Dashboard — Drag & Drop
+### Kanban dashboard
 
-Track applications across 6 stages: Wishlist → Applied → OA → Interview → Offer → Rejected. Sort columns by date or name. Click any card to open the original job posting.
+Move applications through six stages: Wishlist, Applied, OA, Interview, Offer, and Rejected. Sort columns by date or name, and open the original posting from a card.
 
 ![Kanban Dashboard](docs/screenshots/kanban.png)
 
-### Analytics — Visualize Your Job Search
+### Analytics
 
-Application funnel, response rates, and source breakdown at a glance.
+See your application funnel, response rate, and the sources of your saved listings.
 
 ![Analytics Dashboard](docs/screenshots/analytics.png)
-
----
 
 ## Architecture
 
 ![JobTracker Architecture](docs/screenshots/architecture.png)
 
----
-
 ## Features
 
-### Auto-Detection (8 platforms)
-LinkedIn, Indeed, Glassdoor, Greenhouse, Lever, Handshake, Workday, and SimplyHired. Content scripts extract company, role, location, salary, and full job description using JSON-LD and DOM parsing. A floating badge lets you save with one click as Wishlist or Applied.
+### Job listing detection
 
-### Cross-Platform Duplicate Detection
-Two layers of matching prevent saving the same job twice. URL-based matching catches duplicates on the same platform. Company + role normalization catches the same job posted across different platforms — for example, "Software Engineer at Stripe" on LinkedIn and Indeed are recognized as the same listing.
+Content scripts support eight job platforms and extract listing details with JSON-LD and page parsing. A floating badge lets you save a posting as Wishlist or Applied.
 
-### Kanban Dashboard
-Drag-and-drop board with 6 columns (Wishlist, Applied, OA, Interview, Offer, Rejected). Each column supports sorting by newest, oldest, A→Z, or Z→A. Cards link directly to the original job posting.
+### Duplicate detection
 
-### Analytics Dashboard
-A funnel bar chart shows how applications progress through stages. A pie chart breaks down which platforms you use most. Summary cards display total applications, response rate, and offer count.
+JobTracker checks both the listing URL and normalized company and role names. This helps catch repeat listings on one site as well as the same role posted across sites.
 
+<<<<<<< HEAD
 ### Authentication & Security
 JWT-based auth with 7-day token expiry and bcrypt password hashing. Email normalization prevents duplicate accounts. Generic error messages on login prevent user enumeration. All application data is scoped per user to prevent unauthorized access.
+=======
+### Application tracking
+>>>>>>> 9bcb347 (Rephrase JobTracker README)
 
----
+Use a drag-and-drop board with six stages: Wishlist, Applied, OA, Interview, Offer, and Rejected. Sort cards by newest, oldest, or name, and open the source listing directly.
+
+### Search analytics
+
+A funnel chart shows progress between stages, while a source chart shows which platforms your listings came from. Summary cards report total applications, response rate, and offers.
+
+### Accounts and data protection
+
+Accounts use JWT authentication and bcrypt password hashing. Email addresses are normalized to avoid duplicate accounts with different capitalization. Application data is scoped to each user, and login errors use generic messages.
 
 ## Tech Stack
 
-| Layer | Technology | Why |
-|-------|-----------|-----|
-| Frontend | React 18 + TypeScript | Type safety, component reuse across popup and dashboard |
-| Extension | Chrome Manifest V3 | Latest extension platform with service workers |
-| Build | Vite + CRXJS | Fast builds, native Chrome extension support |
-| Styling | Tailwind CSS | Rapid styling without separate CSS files |
-| Drag & Drop | @hello-pangea/dnd | Maintained fork of react-beautiful-dnd |
-| Charts | Recharts | Composable chart components for React |
-| Backend | FastAPI (Python) | Async-ready, automatic Swagger documentation |
-| ORM | SQLAlchemy | Supports SQLite for dev, PostgreSQL for production |
-| Auth | python-jose + bcrypt | Industry-standard JWT and password hashing |
+| Layer | Technology | Purpose |
+|-------|-----------|---------|
+| Frontend | React 18, TypeScript | Shared, typed UI for the popup and dashboard |
+| Extension | Chrome Manifest V3 | Browser extension and service worker platform |
+| Build | Vite, CRXJS | Frontend and extension builds |
+| Styling | Tailwind CSS | Utility-based styling |
+| Drag and drop | @hello-pangea/dnd | Kanban board interactions |
+| Charts | Recharts | Dashboard visualizations |
+| Backend | FastAPI (Python) | API and interactive documentation |
+| ORM | SQLAlchemy | SQLite development and PostgreSQL production support |
+| Authentication | python-jose, bcrypt | Token handling and password hashing |
 | Parsing | BeautifulSoup4 | Server-side HTML parsing fallback |
-| Testing | pytest | 24 tests covering auth, CRUD, analytics, and parsers |
-| CI/CD | GitHub Actions | Automated testing and Docker build on every push |
-| Container | Docker | Reproducible deployments |
-
----
+| Tests | pytest | Backend tests for auth, CRUD, analytics, and parsers |
+| CI/CD | GitHub Actions | Automated tests and Docker builds |
+| Containers | Docker | Reproducible deployment |
 
 ## Getting Started
 
 ### Prerequisites
 
-- Python 3.11+
-- Node.js 18+
+- Python 3.11 or newer
+- Node.js 18 or newer
 - Google Chrome
 
-### 1. Backend Setup
+### 1. Start the backend
 
 ```bash
 cd backend
@@ -104,9 +106,9 @@ pip install -r requirements.txt
 python3 -m uvicorn app.main:app --reload
 ```
 
-The API will be running at [http://localhost:8000](http://localhost:8000). Interactive docs available at [http://localhost:8000/docs](http://localhost:8000/docs).
+The API runs at [http://localhost:8000](http://localhost:8000). Interactive API documentation is at [http://localhost:8000/docs](http://localhost:8000/docs).
 
-### 2. Extension Setup
+### 2. Build the extension
 
 ```bash
 cd extension
@@ -114,25 +116,22 @@ npm install
 npx vite build
 ```
 
-### 3. Load the Extension in Chrome
+### 3. Load the extension in Chrome
 
-1. Open Chrome and go to `chrome://extensions`
-2. Enable **Developer mode** using the toggle in the top-right corner
-3. Click **Load unpacked** and select the `extension/dist` folder
-4. The JobTracker **H** icon will appear in your extensions bar
-5. **Pin it:** Click the puzzle piece icon (🧩) in Chrome's toolbar → find **JobTracker** → click the **pin icon** so the **H** stays visible in your toolbar at all times
+1. Open `chrome://extensions`.
+2. Turn on **Developer mode**.
+3. Select **Load unpacked** and choose the `extension/dist` folder.
+4. Find the JobTracker **H** icon in the extensions bar. Use the puzzle-piece menu to pin it if you want it to stay visible.
 
-### 4. Create Your Account
+### 4. Create an account
 
-1. Click the **H** icon in your toolbar to open JobTracker
-2. You'll see the **Sign Up** screen — enter your email, password, and name to create an account
-3. **Remember your login details** — you'll need them to access your saved applications in future sessions
-4. Once signed up, you're automatically logged in and ready to start tracking
-5. Your login session lasts 7 days. After that, simply log in again with the same credentials.
+1. Select the **H** icon and open **Sign Up**.
+2. Enter your email, password, and name. Keep your login details for future sessions.
+3. You’ll be signed in after registration. Sessions last seven days; sign in again when a session expires.
 
-Now visit any job posting on LinkedIn, Indeed, Glassdoor, Greenhouse, Lever, Handshake, Workday, or SimplyHired — the JobTracker floating badge will appear automatically. Click **Wishlist** or **Applied** to save the job. Open the **Kanban Dashboard** from the popup to drag-and-drop applications between stages.
+Open a supported job posting to see the JobTracker badge. Choose **Wishlist** or **Applied** to save it, then use the dashboard to move it through the application stages.
 
-### 5. Running Tests
+### 5. Run the tests
 
 ```bash
 cd backend
@@ -140,80 +139,46 @@ source venv/bin/activate
 pytest tests/ -v
 ```
 
-### 6. Docker (Optional)
+### 6. Run with Docker (optional)
 
 ```bash
 docker compose up --build
 ```
 
----
-
 ## API Endpoints
 
-All application and analytics endpoints require a valid JWT in the `Authorization: Bearer <token>` header.
+Application and analytics routes require a JWT in the `Authorization: Bearer <token>` header.
 
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | `/api/auth/register` | Create account |
-| POST | `/api/auth/login` | Log in, receive JWT |
-| GET | `/api/auth/me` | Current user info |
-| POST | `/api/applications` | Save a new application |
-| GET | `/api/applications` | List all (filter by status, search, tag) |
+| POST | `/api/auth/register` | Create an account |
+| POST | `/api/auth/login` | Sign in and receive a JWT |
+| GET | `/api/auth/me` | Get the current user |
+| POST | `/api/applications` | Save an application |
+| GET | `/api/applications` | List applications; filter by status, search, or tag |
 | GET | `/api/applications/:id` | Get one application |
-| PUT | `/api/applications/:id` | Update application |
-| PATCH | `/api/applications/:id/status` | Change status (e.g., applied → interview) |
-| DELETE | `/api/applications/:id` | Delete application |
-| GET | `/api/analytics/summary` | Total, response rate, breakdowns |
-| GET | `/api/analytics/funnel` | Count per stage |
-| POST | `/api/parser/extract-html` | Parse job details from raw HTML |
-
----
+| PUT | `/api/applications/:id` | Update an application |
+| PATCH | `/api/applications/:id/status` | Change an application’s status |
+| DELETE | `/api/applications/:id` | Delete an application |
+| GET | `/api/analytics/summary` | Get totals, response rate, and breakdowns |
+| GET | `/api/analytics/funnel` | Count applications by stage |
+| POST | `/api/parser/extract-html` | Extract job details from HTML |
 
 ## Project Structure
 
-```
+```text
 jobtracker/
 ├── backend/
-│   ├── app/
-│   │   ├── main.py              # Routes: auth, CRUD, analytics, parser
-│   │   ├── models.py            # SQLAlchemy models (User, Application)
-│   │   ├── schemas.py           # Pydantic request/response schemas
-│   │   ├── database.py          # DB connection and session management
-│   │   ├── auth.py              # JWT creation, password hashing, validation
-│   │   └── parser_service.py    # HTML parsers (LinkedIn, Greenhouse, Lever)
-│   ├── tests/
-│   │   ├── test_applications.py # 19 tests: auth, CRUD, analytics, security
-│   │   └── test_parsers.py      # 5 tests: parser unit tests
+│   ├── app/                 # API routes, models, auth, database, and parsers
+│   ├── tests/               # Application and parser tests
 │   ├── Dockerfile
 │   └── requirements.txt
-│
 ├── extension/
-│   ├── src/
-│   │   ├── App.tsx              # Popup: auth check, job list, add form
-│   │   ├── api.ts               # API client with token management
-│   │   ├── content/
-│   │   │   └── detector.ts      # Auto-detection for 8 job sites
-│   │   ├── background/
-│   │   │   └── service-worker.ts # Token sync, API calls, dedup logic
-│   │   ├── components/
-│   │   │   ├── AuthScreen.tsx
-│   │   │   ├── AddForm.tsx
-│   │   │   ├── ApplicationCard.tsx
-│   │   │   ├── StatusFilter.tsx
-│   │   │   ├── KanbanBoard.tsx
-│   │   │   ├── KanbanColumn.tsx
-│   │   │   ├── KanbanCard.tsx
-│   │   │   └── AnalyticsPanel.tsx
-│   │   └── dashboard/
-│   │       ├── DashboardApp.tsx  # Full-page dashboard (Kanban + Analytics)
-│   │       └── main.tsx
+│   ├── src/                 # Popup, dashboard, components, and API client
 │   ├── manifest.json
 │   └── vite.config.ts
-│
-├── docker-compose.yml
 ├── .github/workflows/ci.yml
+├── docker-compose.yml
 └── .env.example
 ```
-
----
 
