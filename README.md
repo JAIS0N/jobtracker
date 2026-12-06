@@ -62,7 +62,7 @@ Drag-and-drop board with 6 columns (Wishlist, Applied, OA, Interview, Offer, Rej
 A funnel bar chart shows how applications progress through stages. A pie chart breaks down which platforms you use most. Summary cards display total applications, response rate, and offer count.
 
 ### Authentication & Security
-JWT-based auth with 7-day token expiry and bcrypt password hashing. Email normalization prevents duplicate accounts (e.g., `Aditi@USC.edu` and `aditi@usc.edu` are treated as the same). Generic error messages on login prevent user enumeration. All application data is scoped per user to prevent unauthorized access.
+JWT-based auth with 7-day token expiry and bcrypt password hashing. Email normalization prevents duplicate accounts. Generic error messages on login prevent user enumeration. All application data is scoped per user to prevent unauthorized access.
 
 ---
 
